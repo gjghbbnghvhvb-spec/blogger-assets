@@ -32,5 +32,5 @@ function updatelockClock() {
 }
 function initlockClock() {
   updatelockClock();
-  window.setInterval("updatelockClock()", 1);
+  window.setInterval("updatelockClock()", 1000);
 }
