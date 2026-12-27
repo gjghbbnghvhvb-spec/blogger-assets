@@ -1,3 +1,4 @@
+// Clock //
 function updatelockClock() {
   var now = new Date(), h = now.getHours();
   var data = {
@@ -20,3 +21,22 @@ function updatelockClock() {
 
 updatelockClock();
 setInterval(updatelockClock, 1000);
+
+// Battery//
+if(navigator.getBattery){
+navigator.getBattery().then(battery=>{
+function update(){
+let p=Math.round(battery.level*100);
+document.getElementById("percent").innerText=p;
+document.getElementById("fill").style.width=p+"%";
+document.getElementById("fill").style.background=p<=20?"red":"#00e676";
+document.getElementById("bolt").style.display=battery.charging?"inline":"none";
+}
+update();
+setInterval(update,2000);
+battery.addEventListener("levelchange",update);
+battery.addEventListener("chargingchange",update);
+});
+}else{
+document.getElementById("percent").innerText="?";
+}
